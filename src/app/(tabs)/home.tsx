@@ -111,13 +111,13 @@ export default function Home() {
           ))}
         </View>
 
-        <Card style={[styles.row, { marginTop: 18, gap: 12, paddingHorizontal: 14 }]}>
+        <Card style={[styles.row, { marginTop: 18, gap: 10, paddingHorizontal: 12 }]}>
           <View style={[styles.statusTile, { backgroundColor: colors.tintGreen }]}>
             <Icon name="shield-check-outline" size={22} color={colors.success} />
           </View>
           <View style={{ flex: 1 }}>
             <AppText variant="bodyStrong">Vaccines up to date</AppText>
-            <AppText variant="small" color={colors.muted} style={{ fontSize: 13.5 }} numberOfLines={1}>
+            <AppText variant="small" color={colors.muted} style={{ fontSize: 13 }} numberOfLines={1}>
               Next: MMR booster in March
             </AppText>
           </View>
