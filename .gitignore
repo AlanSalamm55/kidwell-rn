@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+# Lab 8 lecture material (kept local, not published)
+LAB8_LOG.md
+_lab8_shots/
+# local copy of the web export served under /kidwell-rn/ for testing
+_serve/

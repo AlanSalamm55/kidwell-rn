@@ -1,56 +1,51 @@
-# Welcome to your Expo app 👋
+# kidwell (React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A children's clinic booking app for parents, built with **React Native + Expo** from the kidwell Figma design.
+It is the worked example for CSE304 Human Computer Interface, Lab 8: *Prompt it: AI turns the design into a working app*.
 
-## Get started
+**Live web version:** https://alansalamm55.github.io/kidwell-rn/
 
-1. Install dependencies
+## What you can do
+
+- **Book a visit:** Home → Choose a doctor → pick a day and time → Check and book → *You're all set!*
+- **Move a visit:** Visits → Move → pick a new time → *Visit moved!*
+- Cancel a visit (asks first, with Undo), see the empty state, and use **Profile → Reset demo** to start again.
+
+All data is sample data kept on your device. Nothing is sent anywhere.
+
+## Run it on your phone
+
+1. Install [Node.js](https://nodejs.org) (LTS) and the **Expo Go** app on your phone.
+2. In this folder:
 
    ```bash
    npm install
-   ```
-
-2. Start the app
-
-   ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Scan the QR code: with the Camera app on iPhone, or inside Expo Go on Android.
+   Your phone and computer must be on the same Wi-Fi (or run `npx expo start --tunnel`).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Press `w` in the terminal to open the web version in your browser.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Build the web version
 
 ```bash
-npm run reset-project
+npx expo export -p web   # writes the site to dist/
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`app.json` sets `experiments.baseUrl` to `/kidwell-rn` so the site works at `username.github.io/kidwell-rn/`.
+Remove it if you host at the root of a domain (for example on Vercel).
 
-### Other setup steps
+## Project structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/app/          screens; each file is a route (expo-router)
+  (tabs)/         Home, Visits, Doctors, Profile, with the floating tab bar
+  book/ confirm  booking flow     move/ moved/   move flow
+src/components/   shared UI: buttons, cards, Welly, tab bar, slot grid
+src/constants/    theme.ts: colours, fonts, spacing (the Figma tokens)
+src/data/         clinic.ts: doctors, children, times (demo data)
+src/store/        visits.tsx: app state with React context
+assets/images/    app icons and the Welly mascot
+```
