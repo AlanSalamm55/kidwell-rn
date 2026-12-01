@@ -8,12 +8,14 @@ import {
   useFonts,
 } from '@expo-google-fonts/plus-jakarta-sans';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Asset } from 'expo-asset';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { WELLY } from '@/components/Brand';
 import { colors } from '@/constants/theme';
 import { StoreProvider } from '@/store/visits';
 
@@ -28,12 +30,20 @@ export default function RootLayout() {
     ...MaterialCommunityIcons.font,
   });
 
+  // Download the Welly pictures up front. Without this, the 1.5 s "Booking your visit…"
+  // screen on the web showed an empty circle because the image was still loading.
+  const [imagesReady, setImagesReady] = useState(false);
   useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+    Asset.loadAsync(Object.values(WELLY)).finally(() => setImagesReady(true));
+  }, []);
 
-  // Keep the splash screen up until the fonts are ready, so text never "jumps".
-  if (!loaded && !error) return null;
+  const ready = (loaded || !!error) && imagesReady;
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  // Keep the splash screen up until fonts and pictures are ready, so nothing "jumps".
+  if (!ready) return null;
 
   return (
     <StoreProvider>

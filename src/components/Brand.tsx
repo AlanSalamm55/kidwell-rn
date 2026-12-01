@@ -4,7 +4,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { AppText, Icon } from '@/components/ui';
 import { colors } from '@/constants/theme';
 
-const WELLY = {
+export const WELLY = {
   hi: require('@/assets/images/welly/welly_hi.png'),
   cheer: require('@/assets/images/welly/welly_cheer.png'),
   think: require('@/assets/images/welly/welly_think.png'),
