@@ -31,6 +31,7 @@ export default function MoveVisit() {
 
   return (
     <Screen
+      title="Move visit"
       header={<Header title="Move visit" fallback="/visits" />}
       cta={<Button title={picked ? `Move to ${picked}` : 'Pick a new time'} disabled={!picked} onPress={move} />}>
       <View style={styles.current} accessible accessibilityLabel={`Current time: ${di.weekday} ${di.num} ${di.month}, ${visit.time} with ${doctor.short}`}>

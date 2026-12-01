@@ -47,3 +47,5 @@ LAB8_LOG.md
 _lab8_shots/
 # local copy of the web export served under /kidwell-rn/ for testing
 _serve/
+# git worktree for the gh-pages branch (deploy)
+_pages/

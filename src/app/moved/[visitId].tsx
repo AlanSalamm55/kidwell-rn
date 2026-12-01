@@ -19,7 +19,7 @@ export default function Moved() {
   if (!visit || !doctor) return <GuardRedirect to="/visits" />;
 
   return (
-    <Screen>
+    <Screen title="Visit moved">
       <View style={{ marginTop: 28 }}>
         <WellyArt pose="cheer" size={210} confetti label="Welly cheering" />
       </View>

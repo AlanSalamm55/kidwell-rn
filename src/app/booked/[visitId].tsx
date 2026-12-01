@@ -21,7 +21,7 @@ export default function Booked() {
   if (!visit || !doctor) return <GuardRedirect to="/home" />;
 
   return (
-    <Screen>
+    <Screen title="You’re all set">
       <View style={{ marginTop: 28 }}>
         <WellyArt pose="cheer" size={210} confetti label="Welly cheering" />
       </View>

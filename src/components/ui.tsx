@@ -37,11 +37,21 @@ export function AppText({
 // (stethoscope, shield with a tick).
 export type IconName = ComponentProps<typeof Feather>['name'] | 'stethoscope' | 'shield-check-outline' | 'star' | 'filter-variant' | 'alert-circle-filled';
 export function Icon({ name, size = 22, color = colors.ink }: { name: IconName; size?: number; color?: string }) {
-  if (name === 'alert-circle-filled') return <MaterialCommunityIcons name="alert-circle" size={size} color={color} />;
-  if (name === 'stethoscope' || name === 'shield-check-outline' || name === 'star' || name === 'filter-variant') {
-    return <MaterialCommunityIcons name={name} size={size} color={color} />;
-  }
-  return <Feather name={name} size={size} color={color} />;
+  // Icons are decoration: the button or text next to them carries the meaning,
+  // so we hide the icon-font glyph from screen readers.
+  const glyph =
+    name === 'alert-circle-filled' ? (
+      <MaterialCommunityIcons name="alert-circle" size={size} color={color} />
+    ) : name === 'stethoscope' || name === 'shield-check-outline' || name === 'star' || name === 'filter-variant' ? (
+      <MaterialCommunityIcons name={name} size={size} color={color} />
+    ) : (
+      <Feather name={name} size={size} color={color} />
+    );
+  return (
+    <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {glyph}
+    </View>
+  );
 }
 
 // ---------- Buttons ----------

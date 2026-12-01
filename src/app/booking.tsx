@@ -33,7 +33,7 @@ export default function Booking() {
   const doctor = findDoctor(startDraft.doctorId);
 
   return (
-    <Screen centered>
+    <Screen title="Booking your visit" centered>
       <View accessibilityLiveRegion="polite" aria-busy style={{ alignItems: 'center' }}>
         <View>
           <WellyArt pose="think" size={240} label="Welly is thinking" />

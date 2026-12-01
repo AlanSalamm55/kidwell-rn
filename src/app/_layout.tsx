@@ -42,15 +42,14 @@ export default function RootLayout() {
       <View style={styles.page}>
         <View style={styles.app}>
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-            {/* `title` is what the browser tab shows on the web. */}
-            <Stack.Screen name="index" options={{ title: 'Welcome · kidwell' }} />
+            <Stack.Screen name="index" />
             <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="book/[doctorId]" options={{ title: 'Book a visit · kidwell' }} />
-            <Stack.Screen name="confirm" options={{ title: 'Check and book · kidwell' }} />
-            <Stack.Screen name="booking" options={{ title: 'Booking… · kidwell', gestureEnabled: false, animation: 'fade' }} />
-            <Stack.Screen name="booked/[visitId]" options={{ title: 'You’re all set · kidwell', gestureEnabled: false, animation: 'fade' }} />
-            <Stack.Screen name="move/[visitId]" options={{ title: 'Move visit · kidwell' }} />
-            <Stack.Screen name="moved/[visitId]" options={{ title: 'Visit moved · kidwell', gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="book/[doctorId]" />
+            <Stack.Screen name="confirm" />
+            <Stack.Screen name="booking" options={{ gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="booked/[visitId]" options={{ gestureEnabled: false, animation: 'fade' }} />
+            <Stack.Screen name="move/[visitId]" />
+            <Stack.Screen name="moved/[visitId]" options={{ gestureEnabled: false, animation: 'fade' }} />
           </Stack>
         </View>
       </View>

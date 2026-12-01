@@ -31,6 +31,7 @@ export default function BookVisit() {
 
   return (
     <Screen
+      title="Book a visit"
       header={<Header title="Book a visit" fallback="/doctors" />}
       cta={
         <Button

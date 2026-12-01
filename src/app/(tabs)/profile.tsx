@@ -30,7 +30,7 @@ export default function Profile() {
   const toast = useToast({ aboveTabBar: true });
   return (
     <View style={{ flex: 1 }}>
-      <Screen withTabBar>
+      <Screen title="Profile" withTabBar>
         <AppText variant="title" accessibilityRole="header" style={{ fontSize: 28, lineHeight: 34, marginTop: 8, marginBottom: 18 }}>
           Profile
         </AppText>

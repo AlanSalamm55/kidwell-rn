@@ -10,7 +10,7 @@ import { colors } from '@/constants/theme';
 export default function Welcome() {
   const start = () => router.replace('/home');
   return (
-    <Screen>
+    <Screen title="Welcome">
       <View style={styles.top}>
         <Logo />
       </View>

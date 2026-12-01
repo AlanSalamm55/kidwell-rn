@@ -36,7 +36,7 @@ export default function Home() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Screen withTabBar>
+      <Screen title="Home" withTabBar>
         <View style={styles.top}>
           <Logo />
           <View style={styles.topRight}>

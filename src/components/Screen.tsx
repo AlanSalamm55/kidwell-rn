@@ -1,6 +1,7 @@
 // The frame every screen sits in: safe areas, scrolling, an optional header,
 // an optional fixed bottom button (CTA), and room for the floating tab bar.
-import { router, type Href } from 'expo-router';
+import { router, useIsFocused, type Href } from 'expo-router';
+import Head from 'expo-router/head';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,12 +10,14 @@ import { AppText, IconButton } from '@/components/ui';
 import { colors, TAB_BAR } from '@/constants/theme';
 
 export function Screen({
+  title,
   children,
   header,
   cta,
   withTabBar,
   centered,
 }: {
+  title?: string; // shown in the browser tab on the web
   children: ReactNode;
   header?: ReactNode;
   cta?: ReactNode;
@@ -22,12 +25,19 @@ export function Screen({
   centered?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const focused = useIsFocused();
   const top = Math.max(insets.top, 12);
   // Tab screens leave space for the floating bar so it never covers the last card.
   const bottom = withTabBar ? TAB_BAR.height + TAB_BAR.gap + Math.max(insets.bottom, 12) + 16 : cta ? 24 : Math.max(insets.bottom, 24);
 
   return (
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* Only the screen on top sets the title: screens further down the stack stay mounted. */}
+      {title && focused ? (
+        <Head>
+          <title>{`${title} · kidwell`}</title>
+        </Head>
+      ) : null}
       <ScrollView
         style={styles.root}
         contentContainerStyle={[styles.content, { paddingTop: top, paddingBottom: bottom }, centered && styles.centered]}

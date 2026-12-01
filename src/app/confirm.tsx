@@ -32,7 +32,7 @@ export default function Confirm() {
   };
 
   return (
-    <Screen header={<Header title="Check and book" fallback="/doctors" />} cta={<Button title="Confirm booking" onPress={submit} />}>
+    <Screen title="Check and book" header={<Header title="Check and book" fallback="/doctors" />} cta={<Button title="Confirm booking" onPress={submit} />}>
       <VisitSummary doctor={doctor} day={draft.day} time={draft.time} />
 
       <AppText variant="bodyStrong" style={styles.label} accessibilityRole="header">

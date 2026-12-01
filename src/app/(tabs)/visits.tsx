@@ -34,7 +34,7 @@ export default function Visits() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Screen withTabBar>
+      <Screen title="My visits" withTabBar>
         <View style={styles.head}>
           <AppText variant="title" accessibilityRole="header" style={{ fontSize: 28, lineHeight: 34 }}>
             My visits

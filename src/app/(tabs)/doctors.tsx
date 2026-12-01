@@ -72,6 +72,7 @@ export default function Doctors() {
   return (
     <View style={{ flex: 1 }}>
       <Screen
+        title="Choose a doctor"
         withTabBar
         header={
           <Header

@@ -9,10 +9,10 @@ export default function TabsLayout() {
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}>
-      <Tabs.Screen name="home" options={{ title: 'Home · kidwell' }} />
-      <Tabs.Screen name="visits" options={{ title: 'My visits · kidwell' }} />
-      <Tabs.Screen name="doctors" options={{ title: 'Choose a doctor · kidwell' }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profile · kidwell' }} />
+      <Tabs.Screen name="home" />
+      <Tabs.Screen name="visits" />
+      <Tabs.Screen name="doctors" />
+      <Tabs.Screen name="profile" />
     </Tabs>
   );
 }
